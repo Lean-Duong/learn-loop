@@ -13,3 +13,6 @@ desktop.ini
 *.bak
 node_modules/
 __pycache__/
+
+# Lab Q-first — bài làm, ảnh, nháp không commit
+labs/q-first/topics/*/attempts/
