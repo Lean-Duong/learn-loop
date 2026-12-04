@@ -13,3 +13,7 @@ desktop.ini
 *.bak
 node_modules/
 __pycache__/
+
+# Lab — bài làm, ảnh, nháp không commit (theo mọi thư mục lab, kể cả bản lưu trữ)
+labs/*/topics/*/attempts/
+archive/*/topics/*/attempts/
