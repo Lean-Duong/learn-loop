@@ -1,6 +1,6 @@
 # Phong cách chấm DSA — cô Hồng (HDU K28B)
 
-> Trích quy tắc từ `E:\GitHub\kho-tai-lieu-CNTT-HDU\_On-thi\DSA\03-Tong-hop\00-Trong-tam\02-Phong-cach-lam-bai-cua-co.md` và `03-Mau-bai-khung-trinh-bay.md` (chỉ đọc, không sửa).
+> Trích quy tắc từ `E:\GitHub\hdu\kho-tai-lieu-CNTT-HDU\_On-thi\DSA\03-Tong-hop\00-Trong-tam\02-Phong-cach-lam-bai-cua-co.md` và `03-Mau-bai-khung-trinh-bay.md` (chỉ đọc, không sửa).
 > Dùng mỗi lần chấm bài DSA. Nguyên tắc gốc: **có bước → có điểm**; chỉ ghi đáp số không lập luận mất 70–100% điểm câu b.
 
 ## 1. Quy ước code (bắt buộc khi thi)
@@ -79,6 +79,6 @@ Best/worst: **chỉ** khi có dừng sớm (`while`, `break`, `return` giữa v�
 
 ## 5. Nguồn
 
-- `E:\GitHub\kho-tai-lieu-CNTT-HDU\_On-thi\DSA\03-Tong-hop\00-Trong-tam\02-Phong-cach-lam-bai-cua-co.md`
+- `E:\GitHub\hdu\kho-tai-lieu-CNTT-HDU\_On-thi\DSA\03-Tong-hop\00-Trong-tam\02-Phong-cach-lam-bai-cua-co.md`
 - `…\00-Trong-tam\03-Mau-bai-khung-trinh-bay.md`
 - `…\00-Trong-tam\01-Ngan-hang-de.md` (mã đề), `04-Dap-an-full.md` (đáp án đầy đủ)

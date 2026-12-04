@@ -1,3 +1,7 @@
+> **ĐÃ LƯU TRỮ — 2026-12-04.** Lab dừng ở giai đoạn *thiết kế + nội dung*; **chưa chạy buổi đo
+> nào** (`progress.md` toàn `todo`, `results.md` chỉ có 1 dòng quan sát, `attempts/` rỗng).
+> Không dùng để mở buổi học mới. Muốn dựng lại: xem `archive/README.md`.
+
 # Lab: format học
 
 Nhánh `lead/lab-q-first` — thử nghiệm 2 chế độ học: **learn** (vào chủ đề mới) và
@@ -53,6 +57,8 @@ labs/q-first/
         └── attempts/
             └── review-work.md
 ```
+
+> Cây trên giữ đường dẫn lúc còn ở `labs/`; bản lưu trữ nằm ở `archive/2026-12-q-first-lab/`.
 
 Nguồn nội dung: `On-thi-DSA.md` (bản in ôn thi DSA, 68 đề + đáp án) — file đính kèm phiên
 làm việc, chỉ đọc, không sửa. Mỗi câu giữ nguyên mã gốc: `DSA-IP-01…` và `DSA-P2-01…`.

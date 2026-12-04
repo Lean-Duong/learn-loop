@@ -14,5 +14,6 @@ desktop.ini
 node_modules/
 __pycache__/
 
-# Lab Q-first — bài làm, ảnh, nháp không commit
-labs/q-first/topics/*/attempts/
+# Lab — bài làm, ảnh, nháp không commit (theo mọi thư mục lab, kể cả bản lưu trữ)
+labs/*/topics/*/attempts/
+archive/*/topics/*/attempts/
