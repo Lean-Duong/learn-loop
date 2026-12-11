@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 320" width="1280" height="320" role="img" aria-labelledby="banner-title banner-desc">
+  <title id="banner-title">learn-loop</title>
+  <desc id="banner-desc">A research-backed guide to learning: retain what you study, use Anki honestly, and stay sharp while working with AI agents.</desc>
+  <defs>
+    <linearGradient id="banner-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#101418"/>
+      <stop offset="1" stop-color="#161E24"/>
+    </linearGradient>
+    <pattern id="banner-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#FFFFFF" stroke-opacity="0.045" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1280" height="320" fill="url(#banner-bg)"/>
+  <rect width="1280" height="320" fill="url(#banner-grid)"/>
+
+  <g transform="translate(1030 160)">
+    <circle r="96" fill="none" stroke="#5FD4C4" stroke-opacity="0.13" stroke-width="1"/>
+    <circle r="64" fill="none" stroke="#F4F1E8" stroke-opacity="0.10" stroke-width="1"/>
+    <path d="M -14 -95 A 96 96 0 1 1 -94 -21" fill="none" stroke="#5FD4C4" stroke-opacity="0.7" stroke-width="2"/>
+    <path d="M -91.8 -30.8 L -90.3 -9.9 L -102.1 -12.5 Z" fill="#5FD4C4" fill-opacity="0.75"/>
+
+    <g transform="translate(0 -96) rotate(-10)">
+      <rect x="-27" y="-19" width="54" height="38" rx="5" fill="#1A242B" stroke="#5FD4C4" stroke-opacity="0.4"/>
+      <rect x="-18" y="-10" width="30" height="3" rx="1.5" fill="#F4F1E8" fill-opacity="0.4"/>
+      <rect x="-18" y="-2" width="22" height="3" rx="1.5" fill="#F4F1E8" fill-opacity="0.22"/>
+      <rect x="-18" y="6" width="26" height="3" rx="1.5" fill="#F4F1E8" fill-opacity="0.22"/>
+    </g>
+    <g transform="translate(83 48) rotate(12)">
+      <rect x="-27" y="-19" width="54" height="38" rx="5" fill="#1A242B" stroke="#5FD4C4" stroke-opacity="0.4"/>
+      <rect x="-18" y="-10" width="28" height="3" rx="1.5" fill="#F4F1E8" fill-opacity="0.4"/>
+      <rect x="-18" y="-2" width="32" height="3" rx="1.5" fill="#F4F1E8" fill-opacity="0.22"/>
+      <rect x="-18" y="6" width="20" height="3" rx="1.5" fill="#F4F1E8" fill-opacity="0.22"/>
+    </g>
+    <g transform="translate(-83 48) rotate(-6)">
+      <rect x="-27" y="-19" width="54" height="38" rx="5" fill="#1A242B" stroke="#5FD4C4" stroke-opacity="0.4"/>
+      <rect x="-18" y="-10" width="24" height="3" rx="1.5" fill="#F4F1E8" fill-opacity="0.4"/>
+      <rect x="-18" y="-2" width="30" height="3" rx="1.5" fill="#F4F1E8" fill-opacity="0.22"/>
+      <rect x="-18" y="6" width="27" height="3" rx="1.5" fill="#F4F1E8" fill-opacity="0.22"/>
+    </g>
+  </g>
+
+  <rect x="880" y="72" width="1" height="176" fill="#F4F1E8" fill-opacity="0.08"/>
+
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+    <text x="72" y="106" fill="#5FD4C4" font-size="14" letter-spacing="3">A RESEARCH SYNTHESIS · EST. 2026</text>
+  </g>
+  <g font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+    <text x="72" y="188" fill="#F4F1E8" font-size="76" font-weight="700" letter-spacing="-2">learn-loop</text>
+    <text x="74" y="232" fill="#9BA6AD" font-size="20">Retain what you learn. Use Anki honestly. Stay sharp with AI agents.</text>
+  </g>
+  <rect x="72" y="258" width="44" height="3" rx="1.5" fill="#5FD4C4" fill-opacity="0.85"/>
+</svg>

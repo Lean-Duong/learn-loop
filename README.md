@@ -1,3 +1,5 @@
+![learn-loop — a research-backed guide to learning in the age of AI agents](assets/banner.svg)
+
 # learn-loop
 
 A small, opinionated knowledge base on **how to learn** — for a CS student who
