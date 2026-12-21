@@ -2,12 +2,13 @@
 
 # learn-loop
 
-A small, opinionated knowledge base on **how to learn** — for a CS student who
-has to survive an AI-agent job market, retain what he learns, and do it in
-English.
+A small, opinionated, **Anki-centered learning loop** for a CS student in the
+AI-agent era: what still works, how to design cards worth reviewing in two
+years, how to use AI agents to make cards without letting them replace your own
+thinking — plus a one-spine CS roadmap and an English habit.
 
-Not a course. Not a productivity system. A reference you read once, then keep
-open while you study.
+Not a course. Not a heavy productivity system. One loop, one deck, one project,
+one book — a reference you read once, then keep open while you study.
 
 ---
 
@@ -38,7 +39,8 @@ A Vietnamese IT student (me) who:
 - will later feed this repo to an agent that generates study documents and
   flashcards.
 
-If you are not that person, the methods section still transfers. The Anki and
+If you are not that person, the methods section still transfers, and the
+Anki/deck-tooling sections work for any factual domain. The CS roadmap and
 English sections assume a technical reader.
 
 ---
@@ -58,17 +60,25 @@ English sections assume a technical reader.
 | 09 | [The weekly loop](docs/09-weekly-loop.md) | One minimal system that fits a real week | If you only read one doc, read this one |
 | 10 | [Sources](docs/10-sources.md) | Every citation, with links | When you want to check a claim |
 
-Supporting material:
+Supporting material — the agent toolchain, not just prose:
 
+This repo is also an executable spec: an agent can read it, draft cards in the
+prescribed format, and validate them before they reach Anki.
+
+- [`AGENTS.md`](AGENTS.md) — the contract for AI agents reading this repo.
+- [`data/deck-schema.md`](data/deck-schema.md) — TSV + manifest format, and the
+  exact `front_hash` definition.
+- [`data/validate_deck.py`](data/validate_deck.py) — structural validator. Run it
+  before committing a deck; exit code 1 means the deck is not deliverable.
 - [`templates/concept-note.md`](templates/concept-note.md) — note format that
   is also card-generation input.
 - [`templates/card-quality-checklist.md`](templates/card-quality-checklist.md) —
   15 pass/fail checks for a card.
-- [`data/deck-schema.md`](data/deck-schema.md) — TSV + manifest format, and the
-  exact `front_hash` definition.
-- [`data/validate_deck.py`](data/validate_deck.py) — structural validator. Run it
-  before committing a deck; it catches the failures that break imports.
-- [`AGENTS.md`](AGENTS.md) — the contract for AI agents reading this repo.
+- [`data/bad-cards.md`](data/bad-cards.md) — four common card failures with
+  worked fixes.
+- [`data/decks/sample-dsa-basics.tsv`](data/decks/sample-dsa-basics.tsv) and
+  [`.manifest.json`](data/decks/sample-dsa-basics.manifest.json) — one auditable
+  example deck.
 
 ---
 
@@ -76,9 +86,10 @@ Supporting material:
 
 1. **One idea per file.** If a document needs a table of contents, it should be
    two documents.
-2. **Every claim is tagged.** `[strong]` = meta-analysis or replicated.
-   `[moderate]` = one good study. `[practice]` = opinion. Untagged means
-   opinion.
+2. **Research claims are tagged.** `[strong]` = meta-analysis or replicated.
+   `[moderate]` = one good study. `[practice]` = reasoned from experience, not
+   evidence. Untagged how-to is practice too: the card-design and pipeline
+   chapters are opinionated craft, not findings.
 3. **No method gets recommended without a failure mode.** "Use spaced
    repetition" is incomplete; "spaced repetition fails when the cards are
    non-atomic" is the useful version.
@@ -86,8 +97,8 @@ Supporting material:
    `README.vi.md`. They exist for reading comfort, not as a second source of
    truth.
 5. **Agents read English only.** See the token note below.
-6. **Nothing here is a productivity system.** If a rule cannot survive a bad
-   week, it is not in here.
+6. **Not a heavy productivity system.** One loop, one deck, one project, one
+   book. If a rule cannot survive a bad week, it is not in here.
 7. **Decks are data, not prose.** Cards live in TSV + manifest so they can be
    audited, regenerated, and diffed.
 
@@ -121,6 +132,11 @@ them doubles cost for zero gain.
 
 ## What this is not
 
+- Not a general study-skills course. Outside spaced repetition and card design
+  it covers a small, opinionated set of methods (`01` and `02`), not the whole
+  literature.
+- Not career advice. `07` is a learning roadmap with a proof-of-work spine,
+  not a job-search or interview guide.
 - Not medical or clinical advice. The sleep and exercise material is about
   study performance, not treatment.
 - Not a claim that these methods work identically for everyone. Effect sizes
