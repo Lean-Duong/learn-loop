@@ -14,15 +14,18 @@ are an agent and you opened a `vi/` file, close it and open the English one.
 
 ## 2. What this repo is
 
-A research synthesis about *how to learn*, not a textbook and not a course.
-It answers four questions:
+A research synthesis about *how to learn*, centered on Anki and on generating
+auditable cards with AI agents — not a textbook and not a course.
+It answers five questions:
 
 1. Which study methods still hold up, and which are outdated?
 2. How does learning change now that generative AI agents exist?
 3. How do you use Anki without producing a deck full of junk?
 4. How does a CS student learn English alongside technical material?
+5. How do you keep the loop going week after week without needing a good week?
 
-Every claim carries a confidence tag:
+Research-backed claims carry a confidence tag; the practical how-to is
+opinionated practice and is often untagged:
 
 | Tag | Meaning | How to treat it |
 | --- | --- | --- |
