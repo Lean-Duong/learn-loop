@@ -85,6 +85,28 @@ your interleaved practice set:
 
 ---
 
+## 5. Unfamiliar concept (defer, do not card)
+
+**Deferred**
+> Front: A hard link points to ...?
+> Front: In `diff` output, which prefix marks lines from fileA?
+
+If the learner has not practiced the underlying concept yet, the card tests
+guessing, not recall. First exposure belongs in study and lab work; card the gap
+afterwards (`status: deferred` in the manifest). This also applies to simple
+behaviours like `cp`/`mv` destination rules when the learner has not used them.
+
+## 6. Over-long cloze
+
+**Long**
+> A hard link points to {{c1::the same data/inode as the original file}}.
+
+**Fixed**
+> A hard link points to {{c1::the same inode}} as the original file.
+
+Hide one token or ~3 words at most. If the natural answer is a clause or a
+command chain, split the sentence or use `Basic` instead.
+
 ## The general shape
 
 | Bad card is | Because | Fix |

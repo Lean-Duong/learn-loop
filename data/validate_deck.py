@@ -24,13 +24,13 @@ from pathlib import Path
 
 NOTE_TYPES = {"Basic", "Basic (and reversed card)", "Cloze"}
 CONFIDENCE = {"strong", "moderate", "practice"}
-STATUS = {"accepted", "rejected", "needs-human"}
+STATUS = {"accepted", "rejected", "needs-human", "deferred"}
 TIER = {"core", "standard", "tooling", "exam"}
 LIFECYCLE = {"evergreen", "evolving", "ephemeral"}
 CARD_TYPE = {"fact", "cloze", "code-recall", "code-trace", "compare", "bug"}
 DOMAIN = {
     "cs", "dsa", "math", "os", "network", "database", "compiler", "distributed",
-    "lang-python", "lang-cpp", "lang-java", "lang-rust", "lang-go", "web",
+    "linux", "lang-python", "lang-cpp", "lang-java", "lang-rust", "lang-go", "web",
     "english", "tooling", "security", "ai",
 }
 HTML_TAGS = re.compile(
@@ -38,6 +38,7 @@ HTML_TAGS = re.compile(
     re.IGNORECASE,
 )
 TAG_RE = re.compile(r"<[^>]+>")
+CLOZE_RE = re.compile(r"\{\{c\d+::(.*?)\}\}", re.DOTALL)
 
 
 def normalize_front(front: str) -> str:
@@ -125,8 +126,17 @@ def check_card(r: Report, row: int, note: str, front: str, back: str, tags: str)
         if re.search(r"(?<!\\)\$[^$\n]+\$", value):
             r.warn(f"{where}: bare $...$ — use \\(...\\) for MathJax")
 
-    if note == "Cloze" and not re.search(r"\{\{c\d+::", front + back):
-        r.err(f"{where}: Cloze card has no {{{{c1::...}}}} marker")
+    if note == "Cloze":
+        text = front + back
+        if not re.search(r"\{\{c\d+::", text):
+            r.err(f"{where}: Cloze card has no {{{{c1::...}}}} marker")
+        for answer in CLOZE_RE.findall(text):
+            words = len(TAG_RE.sub(" ", answer.split("::", 1)[0]).split())
+            if words > 3:
+                r.warn(
+                    f"{where}: cloze answer is {words} words — hide only the "
+                    f"key token (≤ ~3 words)"
+                )
 
     if note != "Cloze":
         words = len(re.sub(r"<[^>]+>", " ", back).split())

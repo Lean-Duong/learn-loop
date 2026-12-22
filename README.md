@@ -73,8 +73,8 @@ prescribed format, and validate them before they reach Anki.
 - [`templates/concept-note.md`](templates/concept-note.md) — note format that
   is also card-generation input.
 - [`templates/card-quality-checklist.md`](templates/card-quality-checklist.md) —
-  15 pass/fail checks for a card.
-- [`data/bad-cards.md`](data/bad-cards.md) — four common card failures with
+  18 pass/fail checks for a card.
+- [`data/bad-cards.md`](data/bad-cards.md) — six common card failures with
   worked fixes.
 - [`data/decks/sample-dsa-basics.tsv`](data/decks/sample-dsa-basics.tsv) and
   [`.manifest.json`](data/decks/sample-dsa-basics.manifest.json) — one auditable

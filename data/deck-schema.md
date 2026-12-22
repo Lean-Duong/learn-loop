@@ -57,7 +57,7 @@ Fields:
 | `source_span` | Lets a later agent re-read the exact paragraph instead of trusting the card |
 | `front_hash` | Cheap duplicate detection across decks and regeneration runs |
 | `confidence` | Inherited from the source claim's tag; a card cannot be more certain than its source |
-| `status` | `accepted`, `rejected`, `needs-human` |
+| `status` | `accepted`, `rejected`, `needs-human`, `deferred` | `deferred` = learner has not understood/practised the concept yet; revisit after study rather than importing it |
 | `generator` | Which model produced it, so quality regressions are traceable |
 
 ### `front_hash` is defined, not ad hoc
@@ -87,9 +87,9 @@ python data/validate_deck.py --fix-hashes   # after editing fronts
 ```
 
 It checks: 4 columns, BOM, NoteType, the four tag axes, unescaped `<`, `[$]`
-misuse, cloze markers, duplicate fronts, manifest/TSV row parity, hash accuracy,
-enum values, and that every accepted card has a `source_span`. Exit code 1 means
-do not commit.
+misuse, cloze markers (and warns on cloze answers longer than ~3 words),
+duplicate fronts, manifest/TSV row parity, hash accuracy, enum values, and that
+every accepted card has a `source_span`. Exit code 1 means do not commit.
 
 It cannot check whether a card is *worth* having. That is `docs/04` and
 `templates/card-quality-checklist.md`.
@@ -103,8 +103,8 @@ useful after a year.
 domain::<subject>  tier::<importance>  lifecycle::<stability>  card::<type>
 ```
 
-- `domain::` — `cs`, `dsa`, `math`, `os`, `network`, `database`, `lang-python`,
-  `lang-cpp`, `web`, `english`, `tooling`
+- `domain::` — `cs`, `dsa`, `math`, `os`, `network`, `database`, `linux`,
+  `lang-python`, `lang-cpp`, `web`, `english`, `tooling`
 - `tier::` — `core` (will matter in 10 years), `standard` (industry baseline),
   `tooling` (versioned, will rot), `exam` (for a specific course or interview)
 - `lifecycle::` — `evergreen`, `evolving` (re-check in 1-2 years),

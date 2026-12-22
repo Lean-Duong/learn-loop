@@ -36,6 +36,11 @@ The "10 second" bound is not about speed. It is a proxy for *single retrieval
 unit*. If producing the answer requires reconstructing a chain, you are
 practicing a derivation, and Anki is the wrong container for that.
 
+**Cue emphasis (`[practice]`).** In `Basic` fronts that ask for an exact command
+or flag, bold the discriminating verb or constraint (`<b>creates</b>`,
+`<b>removes</b>`, `<b>compares</b>`, `<b>lists hidden files</b>`) — never the
+answer term. It makes the cue unambiguous without leaking the answer.
+
 ## Note types
 
 | Type | Use when | Example |
@@ -51,6 +56,11 @@ Cloze is the best default for technical material because it keeps the context
 that makes the fact meaningful. The risk is cloze abuse: deleting a word from a
 sentence you do not understand produces a card that tests word-shape
 recognition. The surrounding sentence must be doing real work.
+
+**Keep the deletion short.** Hide one token or a short phrase (≤ ~3 words),
+never a full clause or a command chain. If the natural answer is a sentence,
+split the sentence or use `Basic` instead. A long blank is a card-design
+defect, not a harder card.
 
 ## Patterns by content type
 
@@ -128,6 +138,7 @@ the deck — and decks get deleted.
 | Design judgment ("should you use a queue here?") | Depends on context that a card cannot hold | Write a design note; discuss |
 | Large code blocks | Recall of 30 lines is not a retrieval unit | Recall the *shape*: signature, invariant, complexity |
 | "Understanding" | Not a retrievable unit | Retrieval of the *components* of understanding |
+| A concept you have not understood yet | A card is a retrieval cue, not first exposure; it trains guessing | Learn/practice it first, then card the gap (`deferred` in the manifest) |
 | Anything you can look up in 3 seconds and never need offline | Pure deck bloat | Nothing |
 | Facts from a single blog post you have not verified | Hallucination risk compounds with repetition | Verify first (`06`) |
 
@@ -160,10 +171,10 @@ automate.
 ## One-page summary
 
 - One fact per card.
-- Name the subject.
+- Name the subject; bold the discriminating keyword, not the answer.
 - Ask for one thing, not a list.
-- The answer must be producible in ten seconds.
-- No card for anything requiring multi-step reasoning.
+- The answer must be producible in ten seconds; cloze blanks are short (≤ ~3 words).
+- No card for anything requiring multi-step reasoning, or for a concept you do not yet understand — defer it.
 - If you fail it eight times, the card is wrong, not you.
 - Check every card against
   [`templates/card-quality-checklist.md`](../templates/card-quality-checklist.md).
