@@ -20,8 +20,11 @@ A card that fails any **hard** item is rejected, not "improved later".
 | 13 | Code is escaped and indented with spaces | no | Raw `<` in a `<pre>` block, or tabs |
 | 14 | MathJax uses `\(...\)` not `$...$` | no | Formula renders as literal text |
 | 15 | Tagged on all four axes | no | Card is invisible to future filtering |
+| 16 | The learner already understands the concept | yes | The card is their first exposure to the idea, not retrieval |
+| 17 | Cloze hides a short answer (one token or ~3 words) | yes | The blank is a full clause or a command chain |
+| 18 | Discriminating keyword in a Basic front is bolded | no | `creates`, `removes`, `compares` are buried in plain text |
 
-## The three failures that matter most
+## The failures that matter most
 
 **Enumeration (#6).** This is the single most common AI-generated card defect.
 An enumeration card trains you to recall *that there were four items*, not the
@@ -36,6 +39,16 @@ answer genuinely unstated.
 **Orphan context (#3, #11).** Cards written by an agent that just read a
 paragraph inherit that paragraph's pronouns. Six months later "it" means
 nothing. Every card must name its subject explicitly.
+
+**Unfamiliar concept (#16).** A card is a retrieval cue for something already
+understood, not a way to learn it the first time. If the learner cannot explain
+the idea in one sentence or point to a lab where they used it, defer the card
+(`status: deferred` in the manifest) and revisit after practice — e.g. `diff`
+output markers, inode/symlink semantics, or `cp`/`mv` destination behaviour.
+
+**Over-long cloze (#17).** Hiding a whole phrase, clause, or command chain makes
+the blank slow to recall and easy to fail. Cap the blank at one token or ~3
+words; split the sentence or convert to Basic if the answer is longer.
 
 ## Leech policy
 

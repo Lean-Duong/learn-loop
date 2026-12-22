@@ -15,6 +15,7 @@ and ninety trivialities.
 | --- | --- | --- |
 | Finding candidate facts in a source | Yes | Reading for extractable facts is mechanical |
 | Deciding what is worth remembering | **No** | This is the entire skill. Delegate it and you learn nothing about your own learning |
+| Checking that the learner already understands the fact | **No** | A card for unfamiliar material is first exposure, not retrieval; defer it |
 | Drafting the question/answer text | Yes | Wording is mechanical once the fact is chosen |
 | Atomicity check | Yes | Rule-based; an agent applies it well |
 | Answer-leak check | Yes | Rule-based |
@@ -33,6 +34,9 @@ The division of labour: **agent proposes, human disposes, agent audits.**
     │
     ├─ 2. SELECT    human keeps the ones worth remembering  ← the real step
     │
+    ├─ 2b. COMPREHEND  learner can explain the fact / has used it;
+    │                otherwise mark `deferred`, do not card yet
+    │
     ├─ 3. DRAFT     agent writes atomic cards from the selected facts
     │
     ├─ 4. AUDIT     agent applies the mechanical checklist (04 + checklist file)
@@ -46,7 +50,17 @@ The division of labour: **agent proposes, human disposes, agent audits.**
     └─ 8. EXPORT    TSV + manifest  (data/deck-schema.md)
 ```
 
-Steps 1, 3, 4, 5, 6 can run unattended. Steps 2 and 7 cannot.
+Steps 1, 3, 4, 5, 6 can run unattended. Steps 2, 2b and 7 cannot.
+
+**Two gates before bulk generation.**
+
+- **Comprehension gate (2b).** Before a fact becomes a card, the learner must be
+  able to explain it in one sentence or point to a lab where they used it. If
+  not, record it as `deferred` with a note and revisit after practice; do not
+  turn first exposure into a card.
+- **Pilot gate.** Show a small pilot batch (~5–10 cards) to the learner and get
+  approval before generating or importing a whole deck. Discarding 5 cards is
+  cheap; discarding 40 after import is not.
 
 ### Two checks people skip
 
@@ -138,9 +152,9 @@ Audit these cards against the checklist. For each card output PASS or FAIL
 with the failing check number and a one-line fix.
 
 CHECKS
-1  one fact only            9  no near-duplicate
-2  answer < 10 seconds      10 no multi-step reasoning
-3  front names its subject  11 anchor present if needed
+1  one fact only            9  no near-duplicate          16 learner understands concept
+2  answer < 10 seconds      10 no multi-step reasoning    17 cloze blank <= 3 words
+3  front names its subject  11 anchor present if needed   18 keyword bolded in front
 4  answer not in question   12 simplest note type
 5  recall, not recognition  13 code escaped, spaces not tabs
 6  no enumeration           14 MathJax syntax correct
@@ -167,6 +181,8 @@ rejecting against explicit criteria than at generating without them.
 | **Multi-step card** | Requires tracing a loop or a derivation | Audit check 10 |
 | **Deck bloat** | 300 cards from a 1,000-word doc | Cap: at most 1 card per 100 words of source, and expect far fewer |
 | **Answer leak** | Question restates the answer's key term | Audit check 4 |
+| **Unfamiliar card** | Learner reads the front and says "I don't understand this yet" | Comprehension gate (2b): mark `deferred`, revisit after practice |
+| **Long cloze** | Blank hides a clause or a command chain | Audit check 17: cap at ≤ ~3 words; split or convert to Basic |
 
 The worst failure is the first one, and it is the only one an agent cannot
 reliably catch by itself. Spaced repetition makes hallucinations *durable*, so

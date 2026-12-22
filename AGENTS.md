@@ -48,6 +48,8 @@ If a claim has no tag, treat it as `[practice]`.
    will burn it into memory.
 6. Run `python data/validate_deck.py` before handing a deck back. Exit code 1
    means the deck is not deliverable — fix the deck, do not waive the check.
+7. For `Basic` fronts that ask for an exact command or flag, bold the
+   discriminating keyword (`<b>creates</b>`, `<b>removes</b>`), never the answer.
 
 ## 4. Hard rules when generating cards
 
@@ -62,6 +64,13 @@ These are non-negotiable. `docs/04-anki-card-design.md` explains why.
 - Deduplicate against every deck in `data/decks/`, using the `front_hash`
   definition in `data/deck-schema.md`.
 - Mark each card's confidence and review status in the manifest.
+- Do not card a concept the learner has not understood yet. A card is a
+  retrieval cue, not first exposure; mark it `status: deferred` and revisit
+  after they have practiced the underlying material.
+- Keep cloze deletions short: one token or ≤ ~3 words, never a full clause or
+  command chain. Split the sentence or convert to `Basic` if the answer is longer.
+- Show the learner a small pilot batch (~5–10 cards) and get approval before
+  generating or importing a whole deck.
 
 ## 5. What not to do
 
